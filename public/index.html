@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>익명 게시판</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 onclick="goToList()">익명 게시판</h1>
+      <div id="auth-area"></div>
+    </header>
+
+    <!-- 글 목록 -->
+    <section id="post-list-section">
+      <div class="section-header">
+        <h2>글 목록</h2>
+        <button id="write-btn" class="btn btn-primary" style="display:none;" onclick="showWriteForm()">글쓰기</button>
+      </div>
+      <div id="post-list"></div>
+    </section>
+
+    <!-- 글 상세 -->
+    <section id="post-detail-section" style="display:none;">
+      <div id="post-detail"></div>
+      <div class="btn-group">
+        <button class="btn" onclick="goToList()">목록으로</button>
+        <button id="edit-btn" class="btn btn-primary" style="display:none;">수정</button>
+        <button id="delete-btn" class="btn btn-danger" style="display:none;">삭제</button>
+      </div>
+    </section>
+
+    <!-- 글 작성/수정 폼 -->
+    <section id="post-form-section" style="display:none;">
+      <h2 id="form-title">글 작성</h2>
+      <form id="post-form">
+        <input type="text" id="post-title" placeholder="제목" maxlength="200" required>
+        <textarea id="post-content" placeholder="내용" rows="10" required></textarea>
+        <div class="btn-group">
+          <button type="button" class="btn" onclick="goToList()">취소</button>
+          <button type="submit" class="btn btn-primary">저장</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 로그인/회원가입 모달 -->
+    <div id="auth-modal" class="modal" style="display:none;">
+      <div class="modal-content">
+        <span class="close" onclick="closeAuthModal()">&times;</span>
+        <h2 id="auth-modal-title">로그인</h2>
+        <form id="auth-form">
+          <input type="email" id="auth-email" placeholder="이메일" required>
+          <input type="password" id="auth-password" placeholder="비밀번호 (6자 이상)" minlength="6" required>
+          <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">로그인</button>
+        </form>
+        <p class="auth-switch">
+          <span id="auth-switch-text">계정이 없으신가요?</span>
+          <a href="#" id="auth-switch-link" onclick="toggleAuthMode(event)">회원가입</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
